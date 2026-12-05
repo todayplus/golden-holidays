@@ -6,6 +6,13 @@
 <title>황금연휴 달력 2027–2036</title>
 <meta name="description" content="2027~2036년 공휴일, 연차 1~2일로 만드는 황금연휴, 내 연차 최적 분배">
 <meta name="theme-color" content="#EEF1F4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="황금연휴">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -154,6 +161,12 @@ input[type=range]{width:100%;accent-color:var(--red);height:28px}
 .status{font-size:13px;color:var(--ink2);align-self:center}
 h3.calh{font-size:16px;margin:4px 0 10px}
 
+.install{display:flex;gap:10px;align-items:center;background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:10px 8px 10px 12px;margin-top:12px}
+.install img{width:36px;height:36px;border-radius:8px;flex:0 0 auto}
+.install p{margin:0;font-size:13px;line-height:1.45;color:var(--ink2);flex:1}
+.install .btn{padding:8px 14px;flex:0 0 auto}
+.install .x{background:none;border:0;font-size:22px;line-height:1;color:var(--ink3);cursor:pointer;padding:4px 6px;flex:0 0 auto}
+@media (display-mode: standalone){.top{padding-top:env(safe-area-inset-top)}}
 .notes{font-size:12.5px;color:var(--ink2);border-top:1px solid var(--rule);margin-top:26px;padding:16px 0 40px}
 .notes h2{font-size:14px;color:var(--ink);margin:0 0 6px}
 .notes ul{margin:0;padding-left:18px}
@@ -170,6 +183,12 @@ h3.calh{font-size:16px;margin:4px 0 10px}
 </header>
 
 <main class="wrap">
+  <div class="install" id="install" hidden>
+    <img src="icons/icon-192.png" alt="">
+    <p id="installText">홈 화면에 추가하면 앱처럼 바로 열리고, 인터넷이 없어도 볼 수 있습니다.</p>
+    <button class="btn" id="installBtn">설치</button>
+    <button class="x" id="installClose" aria-label="설치 안내 닫기">×</button>
+  </div>
   <section class="hero" id="hero" aria-live="polite"></section>
 
   <nav class="tabs" role="tablist" aria-label="보기 선택">
@@ -563,6 +582,41 @@ load();
 document.getElementById('elec').checked = S.elec;
 rebuild();
 renderAll();
+
+/* ---------- PWA: 설치 안내·오프라인 ---------- */
+(() => {
+  const bar = document.getElementById('install');
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const dismissed = () => { try { return localStorage.getItem('gh-install-dismissed') === '1'; } catch (e) { return false; } };
+  const hide = () => { bar.hidden = true; };
+  let prompt = null;
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault(); prompt = e;
+    if (!standalone && !dismissed()) { document.getElementById('installBtn').hidden = false; bar.hidden = false; }
+  });
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (isIOS && !standalone && !dismissed()) {
+    document.getElementById('installText').textContent = 'Safari 아래쪽 공유 버튼을 누르고 \'홈 화면에 추가\'를 고르면 앱처럼 쓸 수 있습니다.';
+    document.getElementById('installBtn').hidden = true; bar.hidden = false;
+  }
+  document.getElementById('installBtn').addEventListener('click', async () => {
+    if (!prompt) return;
+    prompt.prompt();
+    try { await prompt.userChoice; } catch (e) {}
+    prompt = null; hide();
+  });
+  document.getElementById('installClose').addEventListener('click', () => {
+    hide(); try { localStorage.setItem('gh-install-dismissed', '1'); } catch (e) {}
+  });
+  window.addEventListener('appinstalled', hide);
+  window.addEventListener('hashchange', () => {
+    const t = new URLSearchParams(location.hash.slice(1)).get('tab');
+    if (['map', 'year', 'plan'].includes(t) && t !== S.tab) showTab(t);
+  });
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+})();
 </script>
 </body>
 </html>
