@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>황금연휴 달력 2027–2036</title>
+<meta name="description" content="2027~2036년 공휴일, 연차 1~2일로 만드는 황금연휴, 내 연차 최적 분배">
+<meta name="theme-color" content="#EEF1F4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF1F4; --sheet:#FFFFFF; --ink:#1C2333; --ink2:#5B6475; --ink3:#8E96A5; --rule:#DCE1E8;
+  --red:#E03A2F; --red-soft:#FBE3E0; --blue:#2F5FD0; --marker:#FFE04A; --marker-ink:#6B5300;
+  --h1:#FDEDEB; --h2:#F8CCC7; --h3:#F19C93; --h4:#E5675C; --h5:#C93A2F; --h6:#8F1C14;
+  --num:'Barlow Condensed','Arial Narrow',sans-serif;
+  --ko:'IBM Plex Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 var(--ko);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+
+.top{position:sticky;top:0;z-index:6;background:rgba(238,241,244,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:52px}
+.brand{font-size:17px;font-weight:700;margin:0;letter-spacing:-.01em;white-space:nowrap}
+.brand .yr{font-family:var(--num);font-weight:600;font-size:20px;margin-left:5px}
+.switch{font-size:13px;color:var(--ink2);display:flex;gap:6px;align-items:center;cursor:pointer;white-space:nowrap}
+.switch input{accent-color:var(--red);width:16px;height:16px;margin:0}
+
+.hero{padding:22px 0 8px}
+.hero h2{font-size:clamp(25px,6.6vw,36px);line-height:1.22;letter-spacing:-.025em;margin:0 0 10px;font-weight:700}
+.hero p{margin:0 0 16px;color:var(--ink2);max-width:34em}
+.hero .strip .dn{font-size:clamp(26px,7vw,38px)}
+.hero .facts{margin:14px 0 0;font-size:13px;color:var(--ink2)}
+.hero .facts b{font-family:var(--num);font-size:18px;color:var(--ink);font-weight:600}
+
+.strip{display:flex;overflow-x:auto;background:var(--sheet);border:1px solid var(--rule);border-radius:8px;scrollbar-width:thin}
+.tile{flex:1 0 29px;max-width:60px;display:flex;flex-direction:column;align-items:center;padding:4px 0 6px;position:relative;border-left:1px solid var(--rule)}
+.tile:first-child{border-left:0}
+.tile .mo{font-size:10px;height:14px;line-height:14px;color:var(--ink2);font-weight:500;white-space:nowrap}
+.tile .wd{font-size:11px;color:var(--ink3);line-height:16px}
+.tile .dn{font-family:var(--num);font-size:clamp(22px,6vw,27px);font-weight:600;line-height:1.08;position:relative;z-index:1}
+.tile .nt{font-size:10px;height:15px;line-height:15px;color:var(--ink2);white-space:nowrap;position:relative;z-index:1}
+.tile.red .dn,.tile.red .wd{color:var(--red)}
+.tile.sat .dn,.tile.sat .wd{color:var(--blue)}
+.tile.in{box-shadow:inset 0 -4px 0 var(--red-soft)}
+.tile.ctx>*{opacity:.32}
+.tile.leave::before{content:'';position:absolute;left:3px;right:3px;top:32px;bottom:17px;background:var(--marker);border-radius:3px 8px 4px 9px;transform:rotate(-3deg) skewX(-7deg);transform-origin:left center}
+.hero .tile.leave::before{top:34px;animation:swipe .55s .35s ease-out both}
+.tile.leave .nt{color:var(--marker-ink);font-weight:700}
+@keyframes swipe{from{transform:rotate(-3deg) skewX(-7deg) scaleX(0)}to{transform:rotate(-3deg) skewX(-7deg) scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.hero .tile.leave::before{animation:none}}
+
+.tabs{display:flex;border-bottom:1px solid var(--rule);margin:18px 0 18px;position:sticky;top:52px;background:var(--paper);z-index:5}
+.tabs button{flex:1;background:none;border:0;padding:12px 2px 10px;font-weight:700;font-size:15px;color:var(--ink3);border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+
+h2.sec{font-size:19px;letter-spacing:-.02em;margin:0;font-weight:700}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.hint{font-size:13px;color:var(--ink2);margin:0 0 14px;max-width:40em}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);padding:3px}
+.seg button{border:0;background:none;padding:5px 13px;border-radius:999px;font-weight:600;font-size:14px;color:var(--ink2);cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff}
+
+.heat{display:grid;grid-template-columns:36px repeat(12,minmax(0,1fr));gap:3px;margin-bottom:8px}
+.hh{font-size:11px;color:var(--ink2);text-align:center;line-height:20px}
+.hy{font-family:var(--num);font-size:15px;font-weight:600;align-self:center;color:var(--ink2)}
+.cell{aspect-ratio:1/1;border:0;border-radius:4px;font-family:var(--num);font-size:clamp(14px,3.6vw,19px);font-weight:600;cursor:pointer;padding:0;min-width:0}
+.cell.l1{background:var(--h1)}.cell.l2{background:var(--h2)}.cell.l3{background:var(--h3)}
+.cell.l4{background:var(--h4);color:#fff}.cell.l5{background:var(--h5);color:#fff}.cell.l6{background:var(--h6);color:#fff}
+.cell.nil{background:transparent;color:var(--ink3);cursor:default;font-family:var(--ko);font-size:12px}
+.cell.on{outline:2px solid var(--ink);outline-offset:1px}
+.legend{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--ink2);margin:6px 0 22px;flex-wrap:wrap}
+.legend span{display:inline-block;min-width:30px;padding:1px 4px;border-radius:3px;text-align:center;font-family:var(--num);font-size:14px;font-weight:600;color:var(--ink)}
+.legend .d{color:#fff}
+
+.mcard{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;margin:0 0 14px;overflow:hidden}
+.mc-h{display:flex;align-items:baseline;gap:10px;padding:12px 14px 4px;flex-wrap:wrap}
+.mc-h h3{margin:0;font-family:var(--num);font-size:30px;font-weight:700;line-height:1;color:var(--red)}
+.mc-h h3 small{font-size:18px;color:var(--ink2);font-weight:600;margin-right:4px}
+.mc-h p{margin:0;color:var(--ink2);font-size:14px}
+.rows{display:flex;flex-direction:column;padding:2px 6px}
+.row{display:grid;grid-template-columns:76px 58px 1fr;align-items:baseline;gap:6px;text-align:left;border:0;background:none;padding:6px 8px;border-radius:6px;font-size:14px;cursor:pointer}
+.row .rk{color:var(--ink2)}
+.row .rl b{font-family:var(--num);font-size:23px;font-weight:700}
+.row .rd{color:var(--ink2);font-size:13px}
+.row.on{background:var(--paper)}
+.row.on .rk{color:var(--ink);font-weight:700}
+.mc-strip{padding:8px 14px 14px}
+.lv{font-size:13px;color:var(--ink2);margin:8px 0 0}
+.lv mark{background:var(--marker);color:var(--ink);padding:0 3px;border-radius:2px}
+
+.rank{list-style:none;margin:10px 0 0;padding:0;background:var(--sheet);border:1px solid var(--rule);border-radius:10px}
+.rank li+li{border-top:1px solid var(--rule)}
+.rank button{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:baseline;width:100%;background:none;border:0;padding:10px 12px;text-align:left;cursor:pointer}
+.rank .n{font-family:var(--num);font-size:17px;color:var(--ink3);font-weight:600}
+.rank .w{font-weight:600}
+.rank .w small{display:block;font-weight:400;font-size:12px;color:var(--ink2)}
+.rank .v{font-size:13px;color:var(--ink2);white-space:nowrap}
+.rank .v b{font-family:var(--num);font-size:22px;color:var(--ink)}
+
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.chip{border:1px solid var(--rule);background:var(--sheet);border-radius:999px;padding:4px 13px;font-family:var(--num);font-size:17px;font-weight:600;cursor:pointer;color:var(--ink2);flex:0 0 auto}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.ko{font-family:var(--ko);font-size:14px;padding:6px 12px}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule);border-radius:10px;background:var(--sheet);margin:12px 0 18px}
+.stat{padding:10px 12px;border-left:1px solid var(--rule)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-family:var(--num);font-size:30px;line-height:1.05;font-weight:700}
+.stat span{font-size:12px;color:var(--ink2)}
+@media (max-width:440px){.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--rule)}}
+.none{font-size:14px;color:var(--ink2);margin:0 0 18px}
+
+details.list{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;margin:0 0 18px}
+details.list summary{padding:12px 14px;cursor:pointer;font-weight:600}
+.htable{width:100%;border-collapse:collapse;font-size:14px}
+.htable td{padding:7px 14px;border-top:1px solid var(--rule)}
+.htable td:first-child{font-family:var(--num);font-size:17px;white-space:nowrap;width:1%}
+.htable .k{font-size:12px;color:var(--ink2);text-align:right}
+.htable .red{color:var(--red)}
+
+.cal12{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 22px}
+@media (min-width:620px){.cal12{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mcal{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:8px 8px 6px}
+.mcal h4{margin:0 0 2px 2px;font-family:var(--num);font-size:19px;font-weight:700}
+.g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-family:var(--num);font-size:15px;font-weight:500;row-gap:1px}
+.g .gh{font-family:var(--ko);font-size:10px;color:var(--ink3)}
+.g .red{color:var(--red);font-weight:700}.g .sat{color:var(--blue)}
+.g .lv{background:var(--marker);border-radius:3px;font-weight:700;color:var(--ink)}
+
+.ctrl{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:14px;margin:12px 0 16px}
+.field+.field{margin-top:16px}
+.field .lab{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin-bottom:6px}
+.field .lab output{font-family:var(--num);font-size:26px;font-weight:700}
+.field .sub{font-size:12px;color:var(--ink2);font-weight:400;display:block}
+input[type=range]{width:100%;accent-color:var(--red);height:28px}
+.sum{background:var(--ink);color:#fff;border-radius:10px;padding:16px;margin:0 0 14px}
+.sum p{margin:0;color:#D7DCE6;font-size:14px}
+.sum .big{font-size:20px;font-weight:700;color:#fff;margin-bottom:6px;letter-spacing:-.01em}
+.sum .big b{font-family:var(--num);font-size:30px;color:var(--marker)}
+.brk{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:12px 14px 14px;margin:0 0 12px}
+.brk h3{margin:0;font-size:16px;font-weight:700}
+.brk h3 b{font-family:var(--num);font-size:24px;color:var(--red);margin-right:2px}
+.brk .meta{font-size:13px;color:var(--ink2);margin:2px 0 10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 22px}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:8px;padding:10px 14px;font-weight:600;font-size:14px;cursor:pointer}
+.btn.ghost{background:var(--sheet);color:var(--ink)}
+.status{font-size:13px;color:var(--ink2);align-self:center}
+h3.calh{font-size:16px;margin:4px 0 10px}
+
+.notes{font-size:12.5px;color:var(--ink2);border-top:1px solid var(--rule);margin-top:26px;padding:16px 0 40px}
+.notes h2{font-size:14px;color:var(--ink);margin:0 0 6px}
+.notes ul{margin:0;padding-left:18px}
+.notes li{margin:3px 0}
+.notes a{color:var(--ink2)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <h1 class="brand">황금연휴 달력<span class="yr">2027–2036</span></h1>
+    <label class="switch"><input type="checkbox" id="elec" checked> 선거일 포함</label>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="hero" aria-live="polite"></section>
+
+  <nav class="tabs" role="tablist" aria-label="보기 선택">
+    <button role="tab" id="t-map" aria-controls="p-map" data-tab="map">10년 한눈에</button>
+    <button role="tab" id="t-year" aria-controls="p-year" data-tab="year">연도별 보기</button>
+    <button role="tab" id="t-plan" aria-controls="p-plan" data-tab="plan">연차 분배</button>
+  </nav>
+
+  <section id="p-map" role="tabpanel" aria-labelledby="t-map"></section>
+  <section id="p-year" role="tabpanel" aria-labelledby="t-year" hidden></section>
+  <section id="p-plan" role="tabpanel" aria-labelledby="t-plan" hidden></section>
+
+  <footer class="notes">
+    <h2>계산 기준</h2>
+    <ul>
+      <li>주 5일(토·일 휴무) 근무자 기준이며, 「관공서의 공휴일에 관한 규정」을 따릅니다. 2026년 개정으로 노동절(5월 1일)과 제헌절(7월 17일)이 공휴일이 되었고, 두 날에도 대체공휴일이 적용됩니다.</li>
+      <li>대체공휴일: 설·추석 연휴는 일요일이나 다른 공휴일과 겹칠 때, 삼일절·노동절·어린이날·부처님오신날·제헌절·광복절·개천절·한글날·성탄절은 토·일요일이나 다른 공휴일과 겹칠 때 다음 평일이 쉬는 날이 됩니다. 신정·현충일은 대체공휴일이 없습니다.</li>
+      <li>설·추석·부처님오신날은 한국천문연구원 음양력 기준으로 환산했습니다.</li>
+      <li>2027년은 우주항공청이 2026년 6월 발표한 월력요항 수치(공휴일 72일, 휴일 119일, 3일 이상 연휴 10번)와 일치합니다. 2028년 이후는 현행 규정으로 계산한 예상치이며, 임시공휴일 지정이나 법 개정이 있으면 달라집니다.</li>
+      <li>선거일은 공직선거법이 정한 산식으로 계산한 예정일입니다(2028·2032·2036 국회의원선거, 2030·2034 지방선거, 2030·2035 대통령선거). 개헌 등으로 바뀔 수 있어 끌 수 있게 했습니다.</li>
+      <li>회사 취업규칙, 5인 미만 사업장 여부, 교대근무 등에 따라 실제 휴무는 다를 수 있습니다.</li>
+    </ul>
+  </footer>
+</main>
+
+<script>
+const RAW = {"2026":[["2026-01-01","신정","fixed"],["2026-02-16","설날 연휴","lunar"],["2026-02-17","설날","lunar"],["2026-02-18","설날 연휴","lunar"],["2026-03-01","삼일절","fixed"],["2026-03-02","대체공휴일(삼일절)","sub"],["2026-05-01","노동절","fixed"],["2026-05-05","어린이날","fixed"],["2026-05-24","부처님오신날","lunar"],["2026-05-25","대체공휴일(부처님오신날)","sub"],["2026-06-03","전국동시지방선거","election"],["2026-06-06","현충일","fixed"],["2026-07-17","제헌절","fixed"],["2026-08-15","광복절","fixed"],["2026-08-17","대체공휴일(광복절)","sub"],["2026-09-24","추석 연휴","lunar"],["2026-09-25","추석","lunar"],["2026-09-26","추석 연휴","lunar"],["2026-10-03","개천절","fixed"],["2026-10-05","대체공휴일(개천절)","sub"],["2026-10-09","한글날","fixed"],["2026-12-25","성탄절","fixed"]],"2027":[["2027-01-01","신정","fixed"],["2027-02-06","설날 연휴","lunar"],["2027-02-07","설날","lunar"],["2027-02-08","설날 연휴","lunar"],["2027-02-09","대체공휴일(설날)","sub"],["2027-03-01","삼일절","fixed"],["2027-05-01","노동절","fixed"],["2027-05-03","대체공휴일(노동절)","sub"],["2027-05-05","어린이날","fixed"],["2027-05-13","부처님오신날","lunar"],["2027-06-06","현충일","fixed"],["2027-07-17","제헌절","fixed"],["2027-07-19","대체공휴일(제헌절)","sub"],["2027-08-15","광복절","fixed"],["2027-08-16","대체공휴일(광복절)","sub"],["2027-09-14","추석 연휴","lunar"],["2027-09-15","추석","lunar"],["2027-09-16","추석 연휴","lunar"],["2027-10-03","개천절","fixed"],["2027-10-04","대체공휴일(개천절)","sub"],["2027-10-09","한글날","fixed"],["2027-10-11","대체공휴일(한글날)","sub"],["2027-12-25","성탄절","fixed"],["2027-12-27","대체공휴일(성탄절)","sub"]],"2028":[["2028-01-01","신정","fixed"],["2028-01-26","설날 연휴","lunar"],["2028-01-27","설날","lunar"],["2028-01-28","설날 연휴","lunar"],["2028-03-01","삼일절","fixed"],["2028-04-12","국회의원선거","election"],["2028-05-01","노동절","fixed"],["2028-05-02","부처님오신날","lunar"],["2028-05-05","어린이날","fixed"],["2028-06-06","현충일","fixed"],["2028-07-17","제헌절","fixed"],["2028-08-15","광복절","fixed"],["2028-10-02","추석 연휴","lunar"],["2028-10-03","개천절","fixed"],["2028-10-03","추석","lunar"],["2028-10-04","추석 연휴","lunar"],["2028-10-05","대체공휴일(추석·개천절)","sub"],["2028-10-09","한글날","fixed"],["2028-12-25","성탄절","fixed"]],"2029":[["2029-01-01","신정","fixed"],["2029-02-12","설날 연휴","lunar"],["2029-02-13","설날","lunar"],["2029-02-14","설날 연휴","lunar"],["2029-03-01","삼일절","fixed"],["2029-05-01","노동절","fixed"],["2029-05-05","어린이날","fixed"],["2029-05-07","대체공휴일(어린이날)","sub"],["2029-05-20","부처님오신날","lunar"],["2029-05-21","대체공휴일(부처님오신날)","sub"],["2029-06-06","현충일","fixed"],["2029-07-17","제헌절","fixed"],["2029-08-15","광복절","fixed"],["2029-09-21","추석 연휴","lunar"],["2029-09-22","추석","lunar"],["2029-09-23","추석 연휴","lunar"],["2029-09-24","대체공휴일(추석)","sub"],["2029-10-03","개천절","fixed"],["2029-10-09","한글날","fixed"],["2029-12-25","성탄절","fixed"]],"2030":[["2030-01-01","신정","fixed"],["2030-02-02","설날 연휴","lunar"],["2030-02-03","설날","lunar"],["2030-02-04","설날 연휴","lunar"],["2030-02-05","대체공휴일(설날)","sub"],["2030-03-01","삼일절","fixed"],["2030-03-27","대통령선거","election"],["2030-05-01","노동절","fixed"],["2030-05-05","어린이날","fixed"],["2030-05-06","대체공휴일(어린이날)","sub"],["2030-05-09","부처님오신날","lunar"],["2030-06-06","현충일","fixed"],["2030-06-12","전국동시지방선거","election"],["2030-07-17","제헌절","fixed"],["2030-08-15","광복절","fixed"],["2030-09-11","추석 연휴","lunar"],["2030-09-12","추석","lunar"],["2030-09-13","추석 연휴","lunar"],["2030-10-03","개천절","fixed"],["2030-10-09","한글날","fixed"],["2030-12-25","성탄절","fixed"]],"2031":[["2031-01-01","신정","fixed"],["2031-01-22","설날 연휴","lunar"],["2031-01-23","설날","lunar"],["2031-01-24","설날 연휴","lunar"],["2031-03-01","삼일절","fixed"],["2031-03-03","대체공휴일(삼일절)","sub"],["2031-05-01","노동절","fixed"],["2031-05-05","어린이날","fixed"],["2031-05-28","부처님오신날","lunar"],["2031-06-06","현충일","fixed"],["2031-07-17","제헌절","fixed"],["2031-08-15","광복절","fixed"],["2031-09-30","추석 연휴","lunar"],["2031-10-01","추석","lunar"],["2031-10-02","추석 연휴","lunar"],["2031-10-03","개천절","fixed"],["2031-10-09","한글날","fixed"],["2031-12-25","성탄절","fixed"]],"2032":[["2032-01-01","신정","fixed"],["2032-02-10","설날 연휴","lunar"],["2032-02-11","설날","lunar"],["2032-02-12","설날 연휴","lunar"],["2032-03-01","삼일절","fixed"],["2032-04-14","국회의원선거","election"],["2032-05-01","노동절","fixed"],["2032-05-03","대체공휴일(노동절)","sub"],["2032-05-05","어린이날","fixed"],["2032-05-16","부처님오신날","lunar"],["2032-05-17","대체공휴일(부처님오신날)","sub"],["2032-06-06","현충일","fixed"],["2032-07-17","제헌절","fixed"],["2032-07-19","대체공휴일(제헌절)","sub"],["2032-08-15","광복절","fixed"],["2032-08-16","대체공휴일(광복절)","sub"],["2032-09-18","추석 연휴","lunar"],["2032-09-19","추석","lunar"],["2032-09-20","추석 연휴","lunar"],["2032-09-21","대체공휴일(추석)","sub"],["2032-10-03","개천절","fixed"],["2032-10-04","대체공휴일(개천절)","sub"],["2032-10-09","한글날","fixed"],["2032-10-11","대체공휴일(한글날)","sub"],["2032-12-25","성탄절","fixed"],["2032-12-27","대체공휴일(성탄절)","sub"]],"2033":[["2033-01-01","신정","fixed"],["2033-01-30","설날 연휴","lunar"],["2033-01-31","설날","lunar"],["2033-02-01","설날 연휴","lunar"],["2033-02-02","대체공휴일(설날)","sub"],["2033-03-01","삼일절","fixed"],["2033-05-01","노동절","fixed"],["2033-05-02","대체공휴일(노동절)","sub"],["2033-05-05","어린이날","fixed"],["2033-05-06","부처님오신날","lunar"],["2033-06-06","현충일","fixed"],["2033-07-17","제헌절","fixed"],["2033-07-18","대체공휴일(제헌절)","sub"],["2033-08-15","광복절","fixed"],["2033-09-07","추석 연휴","lunar"],["2033-09-08","추석","lunar"],["2033-09-09","추석 연휴","lunar"],["2033-10-03","개천절","fixed"],["2033-10-09","한글날","fixed"],["2033-10-10","대체공휴일(한글날)","sub"],["2033-12-25","성탄절","fixed"],["2033-12-26","대체공휴일(성탄절)","sub"]],"2034":[["2034-01-01","신정","fixed"],["2034-02-18","설날 연휴","lunar"],["2034-02-19","설날","lunar"],["2034-02-20","설날 연휴","lunar"],["2034-02-21","대체공휴일(설날)","sub"],["2034-03-01","삼일절","fixed"],["2034-05-01","노동절","fixed"],["2034-05-05","어린이날","fixed"],["2034-05-25","부처님오신날","lunar"],["2034-05-31","전국동시지방선거","election"],["2034-06-06","현충일","fixed"],["2034-07-17","제헌절","fixed"],["2034-08-15","광복절","fixed"],["2034-09-26","추석 연휴","lunar"],["2034-09-27","추석","lunar"],["2034-09-28","추석 연휴","lunar"],["2034-10-03","개천절","fixed"],["2034-10-09","한글날","fixed"],["2034-12-25","성탄절","fixed"]],"2035":[["2035-01-01","신정","fixed"],["2035-02-07","설날 연휴","lunar"],["2035-02-08","설날","lunar"],["2035-02-09","설날 연휴","lunar"],["2035-03-01","삼일절","fixed"],["2035-03-28","대통령선거","election"],["2035-05-01","노동절","fixed"],["2035-05-05","어린이날","fixed"],["2035-05-07","대체공휴일(어린이날)","sub"],["2035-05-15","부처님오신날","lunar"],["2035-06-06","현충일","fixed"],["2035-07-17","제헌절","fixed"],["2035-08-15","광복절","fixed"],["2035-09-15","추석 연휴","lunar"],["2035-09-16","추석","lunar"],["2035-09-17","추석 연휴","lunar"],["2035-09-18","대체공휴일(추석)","sub"],["2035-10-03","개천절","fixed"],["2035-10-09","한글날","fixed"],["2035-12-25","성탄절","fixed"]],"2036":[["2036-01-01","신정","fixed"],["2036-01-27","설날 연휴","lunar"],["2036-01-28","설날","lunar"],["2036-01-29","설날 연휴","lunar"],["2036-01-30","대체공휴일(설날)","sub"],["2036-03-01","삼일절","fixed"],["2036-03-03","대체공휴일(삼일절)","sub"],["2036-04-09","국회의원선거","election"],["2036-05-01","노동절","fixed"],["2036-05-03","부처님오신날","lunar"],["2036-05-05","어린이날","fixed"],["2036-05-06","대체공휴일(부처님오신날)","sub"],["2036-06-06","현충일","fixed"],["2036-07-17","제헌절","fixed"],["2036-08-15","광복절","fixed"],["2036-10-03","개천절","fixed"],["2036-10-03","추석 연휴","lunar"],["2036-10-04","추석","lunar"],["2036-10-05","추석 연휴","lunar"],["2036-10-06","대체공휴일(추석·개천절)","sub"],["2036-10-07","대체공휴일(추석)","sub"],["2036-10-09","한글날","fixed"],["2036-12-25","성탄절","fixed"]],"2037":[["2037-01-01","신정","fixed"],["2037-02-14","설날 연휴","lunar"],["2037-02-15","설날","lunar"],["2037-02-16","설날 연휴","lunar"],["2037-02-17","대체공휴일(설날)","sub"],["2037-03-01","삼일절","fixed"],["2037-03-02","대체공휴일(삼일절)","sub"],["2037-05-01","노동절","fixed"],["2037-05-05","어린이날","fixed"],["2037-05-22","부처님오신날","lunar"],["2037-06-06","현충일","fixed"],["2037-07-17","제헌절","fixed"],["2037-08-15","광복절","fixed"],["2037-08-17","대체공휴일(광복절)","sub"],["2037-09-23","추석 연휴","lunar"],["2037-09-24","추석","lunar"],["2037-09-25","추석 연휴","lunar"],["2037-10-03","개천절","fixed"],["2037-10-05","대체공휴일(개천절)","sub"],["2037-10-09","한글날","fixed"],["2037-12-25","성탄절","fixed"]]};
+
+const WK = '일월화수목금토';
+const DAY = 864e5, T0 = Date.UTC(2026, 10, 1), T1 = Date.UTC(2037, 1, 28);
+const N = Math.round((T1 - T0) / DAY) + 1;
+const Y = new Int16Array(N), M = new Int8Array(N), D = new Int8Array(N), WD = new Int8Array(N);
+for (let i = 0; i < N; i++) { const t = new Date(T0 + i * DAY); Y[i] = t.getUTCFullYear(); M[i] = t.getUTCMonth() + 1; D[i] = t.getUTCDate(); WD[i] = t.getUTCDay(); }
+const ix = (y, m, d) => Math.round((Date.UTC(y, m - 1, d) - T0) / DAY);
+const YEARS = [2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2036];
+
+const S = { tab: 'map', k: 2, year: 2027, L: 15, ML: 5, C: 5, elec: true, sel: null };
+let HOL, OFF, W, ANCH, CACHE = {};
+const cardSel = {};
+
+/* ---------- 데이터 준비 ---------- */
+function rebuild() {
+  HOL = new Array(N).fill(null);
+  for (const y in RAW) for (const [ds, name, kind] of RAW[y]) {
+    if (kind === 'election' && !S.elec) continue;
+    const [a, b, c] = ds.split('-').map(Number); const i = ix(a, b, c);
+    if (i < 0 || i >= N) continue;
+    (HOL[i] || (HOL[i] = [])).push({ name, kind });
+  }
+  OFF = new Uint8Array(N); W = new Int32Array(N + 1);
+  for (let i = 0; i < N; i++) { OFF[i] = (WD[i] === 0 || WD[i] === 6 || HOL[i]) ? 1 : 0; W[i + 1] = W[i] + (OFF[i] ? 0 : 1); }
+  ANCH = {};
+  let i = 0;
+  while (i < N) {
+    if (!OFF[i]) { i++; continue; }
+    const a = i; while (i < N && OFF[i]) i++; const b = i - 1;
+    let key = -1; for (let j = a; j <= b; j++) if (HOL[j] && WD[j] > 0 && WD[j] < 6) { key = j; break; }
+    if (key >= 0) { const k = Y[key] * 100 + M[key]; (ANCH[k] || (ANCH[k] = [])).push({ a, b }); }
+  }
+  CACHE = {};
+}
+
+// 공휴일 묶음 [a,b]에 연차 최대 k일을 붙여 만들 수 있는 가장 긴 연속 휴무
+function bestWindow(a, b, k) {
+  let best = null;
+  for (let s = a; s >= Math.max(1, a - 18); s--) {
+    if (W[a] - W[s] > k) break;
+    for (let e = b; e <= Math.min(N - 2, b + 18); e++) {
+      const wd = W[e + 1] - W[s]; if (wd > k) break;
+      let ss = s, ee = e; while (ss > 0 && OFF[ss - 1]) ss--; while (ee < N - 1 && OFF[ee + 1]) ee++;
+      const len = ee - ss + 1, used = W[ee + 1] - W[ss];
+      if (!best || len > best.len || (len === best.len && used < best.wd)) best = { s: ss, e: ee, len, wd: used };
+    }
+  }
+  return best;
+}
+function monthBest(y, m, k) {
+  const key = y * 100 + m + ':' + k; if (key in CACHE) return CACHE[key];
+  let best = null;
+  for (const { a, b } of (ANCH[y * 100 + m] || [])) {
+    const o = bestWindow(a, b, k);
+    if (o && (!best || o.len > best.len || (o.len === best.len && o.wd < best.wd))) best = o;
+  }
+  return CACHE[key] = best;
+}
+function monthRows(y, m) {
+  const rows = [];
+  for (let k = 0; k <= 4; k++) { const o = monthBest(y, m, k); if (o && (!rows.length || o.len > rows[rows.length - 1].len)) rows.push(o); }
+  return rows;
+}
+
+/* ---------- 표기 ---------- */
+const simp = n => n.replace(' 연휴', '').replace(/^대체공휴일.*/, '대체공휴일');
+const tileNote = n => ({ '설날 연휴': '설', '추석 연휴': '추석', '부처님오신날': '부처님', '어린이날': '어린이', '국회의원선거': '선거', '대통령선거': '선거', '전국동시지방선거': '선거' }[n] || (n.startsWith('대체') ? '대체' : n));
+const fmt = i => `${M[i]}월 ${D[i]}일(${WK[WD[i]]})`;
+const fmtS = i => `${M[i]}/${D[i]}(${WK[WD[i]]})`;
+function range(s, e) {
+  const ys = Y[s] !== Y[e] ? `${Y[s]}년 ` : '';
+  const ye = Y[s] !== Y[e] ? `${Y[e]}년 ` : '';
+  if (M[s] === M[e] && Y[s] === Y[e]) return `${M[s]}월 ${D[s]}일–${D[e]}일`;
+  return `${ys}${M[s]}월 ${D[s]}일–${ye}${M[e]}월 ${D[e]}일`;
+}
+const workdays = (s, e) => { const r = []; for (let j = s; j <= e; j++) if (!OFF[j]) r.push(j); return r; };
+function namesIn(s, e) {
+  const set = []; let sub = false;
+  for (let j = s; j <= e; j++) if (HOL[j]) for (const h of HOL[j]) { if (h.kind === 'sub') { sub = true; continue; } const n = simp(h.name); if (!set.includes(n)) set.push(n); }
+  return set.join(', ') + (sub ? ' (대체공휴일 포함)' : '');
+}
+function monthTitle(y, m) {
+  const anc = ANCH[y * 100 + m] || []; const set = []; let sub = false;
+  for (const { a, b } of anc) for (let j = a; j <= b; j++) if (HOL[j]) for (const h of HOL[j]) { if (h.kind === 'sub') { sub = true; continue; } const n = simp(h.name); if (!set.includes(n)) set.push(n); }
+  return set.join(', ') + (sub ? ' (대체공휴일 포함)' : '');
+}
+const lvl = n => n >= 10 ? 6 : n >= 8 ? 5 : n >= 6 ? 4 : n >= 5 ? 3 : n >= 4 ? 2 : 1;
+
+function strip(s, e, leave) {
+  const a = s - 1, b = e + 1; let h = `<div class="strip" role="img" aria-label="${range(s, e)} ${e - s + 1}일 연속 휴무">`;
+  for (let j = a; j <= b; j++) {
+    const c = ['tile', (j < s || j > e) ? 'ctx' : 'in']; const hol = HOL[j];
+    if (WD[j] === 0 || hol) c.push('red'); else if (WD[j] === 6) c.push('sat');
+    const lv = leave.has(j); if (lv) c.push('leave');
+    const mo = (j === a || D[j] === 1) ? `${M[j]}월` : '';
+    const title = hol ? hol.map(x => x.name).join(', ') : (lv ? '연차' : '');
+    h += `<div class="${c.join(' ')}" title="${title}"><span class="mo">${mo}</span><span class="wd">${WK[WD[j]]}</span><span class="dn">${D[j]}</span><span class="nt">${lv ? '연차' : (hol ? tileNote(hol[0].name) : '')}</span></div>`;
+  }
+  return h + '</div>';
+}
+function leaveLine(o) {
+  const w = workdays(o.s, o.e);
+  if (!w.length) return `<p class="lv">연차 없이 ${o.len}일 이어서 쉽니다.</p>`;
+  return `<p class="lv"><mark>${w.map(fmtS).join(', ')}</mark>에 연차를 내면 ${range(o.s, o.e)} ${o.len}일 쉽니다.</p>`;
+}
+
+/* ---------- 월 카드 ---------- */
+function monthCard(y, m, withYear) {
+  const rows = monthRows(y, m); if (!rows.length) return '';
+  const key = y * 100 + m;
+  let sel = cardSel[key];
+  if (sel == null || sel >= rows.length) { sel = 0; rows.forEach((r, i) => { if (r.wd <= Math.max(S.k, 0) || i === 0) sel = i; }); }
+  const o = rows[sel];
+  return `<article class="mcard" data-key="${key}">
+    <header class="mc-h"><h3>${withYear ? `<small>${y}</small>` : ''}${m}월</h3><p>${monthTitle(y, m)}</p></header>
+    <div class="rows" role="group" aria-label="연차 일수별 연휴">${rows.map((r, i) => `<button class="row${i === sel ? ' on' : ''}" data-i="${i}" aria-pressed="${i === sel}">
+      <span class="rk">${r.wd ? `연차 ${r.wd}일` : '연차 없이'}</span><span class="rl"><b>${r.len}</b>일</span><span class="rd">${range(r.s, r.e)}</span></button>`).join('')}</div>
+    <div class="mc-strip">${strip(o.s, o.e, new Set(workdays(o.s, o.e)))}${leaveLine(o)}</div>
+  </article>`;
+}
+
+/* ---------- 히어로 ---------- */
+function renderHero() {
+  const y = 2027; let best = null, bm = 0;
+  for (let m = 1; m <= 12; m++) { const o = monthBest(y, m, 2); if (o && (!best || o.len > best.len || (o.len === best.len && o.wd < best.wd))) { best = o; bm = m; } }
+  const st = yearStats(y);
+  const w = workdays(best.s, best.e);
+  const ttl = monthTitle(y, bm).replace(' (대체공휴일 포함)', '');
+  document.getElementById('hero').innerHTML = `
+    <h2>${y}년 ${ttl}, 연차 ${best.wd}일로 ${best.len}일 쉬기</h2>
+    <p>${w.map(fmt).join('과 ')}에 연차를 내면 ${fmt(best.s)}부터 ${fmt(best.e)}까지 이어서 쉽니다.</p>
+    ${strip(best.s, best.e, new Set(w))}
+    <p class="facts">${y}년 휴일 <b>${st.off}</b>일(주 5일 근무), 공휴일 <b>${st.pub}</b>일, 사흘 이상 연휴 <b>${st.runs3}</b>번</p>`;
+}
+
+/* ---------- 10년 한눈에 ---------- */
+function seg() {
+  return `<div class="seg" role="group" aria-label="연차 일수">${[0, 1, 2].map(k => `<button data-k="${k}" class="${S.k === k ? 'on' : ''}" aria-pressed="${S.k === k}">${k ? `연차 ${k}일` : '연차 없이'}</button>`).join('')}</div>`;
+}
+function renderMap() {
+  if (!S.sel) { let best = null; for (let m = 1; m <= 12; m++) { const o = monthBest(2027, m, S.k); if (o && (!best || o.len > best.o.len)) best = { y: 2027, m, o }; } S.sel = best ? { y: 2027, m: best.m } : { y: 2027, m: 1 }; }
+  let h = `<div class="bar"><h2 class="sec">연차를 며칠 붙일까요?</h2>${seg()}</div>
+  <p class="hint">칸의 숫자는 그 달 공휴일에 주말과 연차${S.k ? `(최대 ${S.k}일)` : ''}를 이어 붙여 연속으로 쉴 수 있는 가장 긴 날수입니다. 칸을 누르면 날짜가 나옵니다.</p>
+  <div class="heat" role="grid" aria-label="연도별 월별 최장 연휴"><div class="hh"></div>`;
+  for (let m = 1; m <= 12; m++) h += `<div class="hh">${m}월</div>`;
+  for (const y of YEARS) {
+    h += `<div class="hy">${y}</div>`;
+    for (let m = 1; m <= 12; m++) {
+      const o = monthBest(y, m, S.k); const on = S.sel && S.sel.y === y && S.sel.m === m;
+      h += o ? `<button class="cell l${lvl(o.len)}${on ? ' on' : ''}" data-y="${y}" data-m="${m}" aria-label="${y}년 ${m}월 최대 ${o.len}일, 연차 ${o.wd}일">${o.len}</button>`
+             : `<button class="cell nil" disabled aria-label="${y}년 ${m}월 평일 공휴일 없음">·</button>`;
+    }
+  }
+  h += `</div><div class="legend" aria-hidden="true">연속 휴무일 <span style="background:var(--h1)">3</span><span style="background:var(--h2)">4</span><span style="background:var(--h3)">5</span><span class="d" style="background:var(--h4)">6–7</span><span class="d" style="background:var(--h5)">8–9</span><span class="d" style="background:var(--h6)">10+</span></div>`;
+  h += `<div id="mapDetail">${monthCard(S.sel.y, S.sel.m, true)}</div>`;
+  // 순위
+  const all = [];
+  for (const y of YEARS) for (let m = 1; m <= 12; m++) { const o = monthBest(y, m, S.k); if (o) all.push({ y, m, o }); }
+  all.sort((p, q) => q.o.len - p.o.len || p.o.wd - q.o.wd || p.o.s - q.o.s);
+  h += `<h2 class="sec" style="margin-top:22px">10년 동안 가장 긴 연휴 ${S.k ? `(연차 ${S.k}일 이내)` : '(연차 없이)'}</h2><ol class="rank">${all.slice(0, 12).map((r, i) => `<li><button data-y="${r.y}" data-m="${r.m}"><span class="n">${i + 1}</span><span class="w">${r.y}년 ${r.m}월 ${monthTitle(r.y, r.m).replace(' (대체공휴일 포함)', '')}<small>${range(r.o.s, r.o.e)}</small></span><span class="v"><b>${r.o.len}</b>일 / 연차 ${r.o.wd}일</span></button></li>`).join('')}</ol>`;
+  document.getElementById('p-map').innerHTML = h;
+}
+
+/* ---------- 연도별 ---------- */
+function yearStats(y) {
+  const i0 = ix(y, 1, 1), i1 = ix(y, 12, 31); let off = 0, sun = 0, hns = 0, sub = 0, runs3 = 0, run = 0, nh = 0;
+  for (let i = i0; i <= i1; i++) {
+    if (OFF[i]) off++;
+    if (WD[i] === 0) sun++; else if (HOL[i]) hns++;
+    if (HOL[i]) { nh++; if (HOL[i].some(h => h.kind === 'sub')) sub++; }
+    if (OFF[i]) run++; else { if (run >= 3) runs3++; run = 0; }
+  }
+  if (run >= 3) runs3++;
+  return { off, pub: sun + hns, sub, runs3, nh };
+}
+function yearChips() { return `<div class="chips" role="group" aria-label="연도">${YEARS.map(y => `<button class="chip${S.year === y ? ' on' : ''}" data-year="${y}" aria-pressed="${S.year === y}">${y}</button>`).join('')}</div>`; }
+function cal12(y, leave) {
+  let h = '<div class="cal12">';
+  for (let m = 1; m <= 12; m++) {
+    const f = ix(y, m, 1), n = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    h += `<div class="mcal"><h4>${m}월</h4><div class="g">` + [...WK].map((w, i) => `<span class="gh">${w}</span>`).join('');
+    for (let k = 0; k < WD[f]; k++) h += '<span></span>';
+    for (let d = 1; d <= n; d++) {
+      const i = f + d - 1, hol = HOL[i];
+      const c = leave.has(i) ? 'lv' : (WD[i] === 0 || hol) ? 'red' : WD[i] === 6 ? 'sat' : '';
+      const t = hol ? hol.map(x => x.name).join(', ') : leave.has(i) ? '연차' : '';
+      h += `<span class="${c}"${t ? ` title="${t}"` : ''}>${d}</span>`;
+    }
+    h += '</div></div>';
+  }
+  return h + '</div>';
+}
+function renderYear() {
+  const y = S.year, st = yearStats(y);
+  let h = yearChips();
+  h += `<div class="stats">
+    <div class="stat"><b>${st.off}</b><span>휴일(주 5일)</span></div>
+    <div class="stat"><b>${st.pub}</b><span>공휴일(일요일 포함)</span></div>
+    <div class="stat"><b>${st.runs3}</b><span>사흘 이상 연휴</span></div>
+    <div class="stat"><b>${st.sub}</b><span>대체공휴일</span></div></div>`;
+  const empty = [];
+  for (let m = 1; m <= 12; m++) { const c = monthCard(y, m, false); if (c) h += c; else empty.push(m + '월'); }
+  if (empty.length) h += `<p class="none">평일 공휴일이 없는 달: ${empty.join(', ')}. 이 달에는 연차 1일로 3일, 2일로 4일까지 쉴 수 있습니다.</p>`;
+  const list = [];
+  for (let i = ix(y, 1, 1); i <= ix(y, 12, 31); i++) if (HOL[i]) for (const x of HOL[i]) list.push({ i, x });
+  h += `<details class="list"><summary>${y}년 공휴일 전체 목록 (${list.length}개)</summary><table class="htable"><tbody>${list.map(({ i, x }) => `<tr><td class="${WD[i] === 0 || WD[i] === 6 ? 'red' : ''}">${M[i]}.${String(D[i]).padStart(2, '0')} ${WK[WD[i]]}</td><td>${x.name}</td><td class="k">${({ fixed: '양력', lunar: '음력', sub: '대체', election: '선거(예정)', extra: '임시' }[x.kind] || '')}</td></tr>`).join('')}</tbody></table></details>`;
+  h += `<h3 class="calh">${y}년 달력</h3>` + cal12(y, new Set());
+  document.getElementById('p-year').innerHTML = h;
+}
+
+/* ---------- 연차 분배 (동적계획법) ---------- */
+// 목표: 'ML일 이상 이어지는 연휴'에 속한 쉬는 날 수를 최대화. 한 연휴에 쓰는 연차는 C일 이하.
+function allocate(y, L, ML, C) {
+  const i0 = ix(y, 1, 1), i1 = ix(y, 12, 31);
+  let a = i0; while (a > 0 && OFF[a - 1]) a--;
+  let b = i1; while (b < N - 1 && OFF[b + 1]) b++;
+  const R = ML + 1, CC = C + 1, SZ = (L + 1) * R * CC, days = b - a + 1;
+  let cur = new Int32Array(SZ).fill(-1), nxt = new Int32Array(SZ);
+  const par = new Int32Array(days * SZ);
+  cur[0] = 0;
+  const gain = r => r === ML ? 1 : (r + 1 === ML ? ML : 0);
+  for (let t = 0; t < days; t++) {
+    const i = a + t, off = OFF[i], can = !off && i >= i0 && i <= i1; nxt.fill(-1);
+    const base = t * SZ;
+    for (let st = 0; st < SZ; st++) {
+      const v = cur[st]; if (v < 0) continue;
+      const c = st % CC, r = ((st / CC) | 0) % R, k = (st / (CC * R)) | 0;
+      if (off) {
+        const ns = (k * R + Math.min(r + 1, ML)) * CC + c, nv = v + gain(r);
+        if (nv > nxt[ns]) { nxt[ns] = nv; par[base + ns] = st * 2; }
+      } else {
+        const ns = (k * R) * CC; if (v > nxt[ns]) { nxt[ns] = v; par[base + ns] = st * 2; }
+        if (can && k < L && c < C) {
+          const ns2 = ((k + 1) * R + Math.min(r + 1, ML)) * CC + c + 1, nv = v + gain(r);
+          if (nv > nxt[ns2]) { nxt[ns2] = nv; par[base + ns2] = st * 2 + 1; }
+        }
+      }
+    }
+    const tmp = cur; cur = nxt; nxt = tmp;
+  }
+  let bst = -1, bv = -1;
+  for (let st = 0; st < SZ; st++) { if (cur[st] < 0) continue; const k = (st / (CC * R)) | 0; const sc = cur[st] * 64 - k; if (sc > bv) { bv = sc; bst = st; } }
+  const leave = new Set(); let st = bst;
+  for (let t = days - 1; t >= 0; t--) { const p = par[t * SZ + st]; if (p & 1) leave.add(a + t); st = p >> 1; }
+  return { leave, value: cur[bst], used: leave.size, a, b };
+}
+function breaksOf(res) {
+  const isOff = j => OFF[j] || res.leave.has(j); const out = [];
+  let j = res.a;
+  while (j <= res.b) {
+    if (!isOff(j)) { j++; continue; }
+    const s = j; while (j <= res.b && isOff(j)) j++; const e = j - 1;
+    const lv = []; for (let q = s; q <= e; q++) if (res.leave.has(q)) lv.push(q);
+    if (lv.length || e - s + 1 >= S.ML) out.push({ s, e, len: e - s + 1, lv });
+  }
+  return out;
+}
+let PLAN = null;
+function renderPlan() {
+  const p = document.getElementById('p-plan');
+  p.innerHTML = `${yearChips()}
+  <div class="ctrl">
+    <div class="field"><div class="lab"><label for="L">올해 쓸 연차</label><output id="Lout">${S.L}일</output></div>
+      <input type="range" id="L" min="1" max="25" step="1" value="${S.L}"></div>
+    <div class="field"><div class="lab"><span>며칠 이상이면 연휴로 칠까요?<span class="sub">이보다 짧게 이어지는 쉬는 날은 계산에서 뺍니다.</span></span></div>
+      <div class="chips" role="group" aria-label="연휴 최소 길이">${[3, 4, 5, 7, 9].map(v => `<button class="chip ko${S.ML === v ? ' on' : ''}" data-ml="${v}" aria-pressed="${S.ML === v}">${v}일 이상</button>`).join('')}</div></div>
+    <div class="field"><div class="lab"><span>한 번에 붙이는 연차<span class="sub">한 연휴에 연차를 몰아 쓰는 정도를 정합니다.</span></span></div>
+      <div class="chips" role="group" aria-label="한 연휴 최대 연차">${[1, 2, 3, 5, 10].map(v => `<button class="chip ko${S.C === v ? ' on' : ''}" data-c="${v}" aria-pressed="${S.C === v}">${v === 10 ? '제한 없음' : `최대 ${v}일`}</button>`).join('')}</div></div>
+  </div>
+  <div id="planOut" aria-live="polite"></div>`;
+  renderPlanOut();
+}
+function renderPlanOut() {
+  const y = S.year, res = allocate(y, S.L, S.ML, S.C), base = allocate(y, 0, S.ML, S.C);
+  const brs = breaksOf(res); PLAN = { y, brs };
+  const longs = brs.filter(b => b.len >= S.ML);
+  let h = `<div class="sum"><div class="big">연차 ${res.used}일로 ${S.ML}일 이상 연휴 ${longs.length}번, 모두 <b>${res.value}</b>일</div>
+    <p>연차를 쓰지 않으면 ${y}년에 ${S.ML}일 이상 이어지는 쉬는 날은 ${base.value}일입니다. 연차 ${res.used}일로 ${res.value - base.value}일을 더 쉽니다.${res.used < S.L ? ` 남는 연차 ${S.L - res.used}일은 이 조건으로는 연휴를 더 늘리지 못합니다. 원하는 때 쓰거나 '한 번에 붙이는 연차'를 늘려 보세요.` : ''}</p></div>`;
+  h += brs.map(br => `<div class="brk"><h3><b>${br.len}</b>일 쉬기 <span style="font-weight:500;color:var(--ink2)">${br.lv.length ? `연차 ${br.lv.length}일` : '연차 없이'}</span></h3>
+     <p class="meta">${range(br.s, br.e)}${namesIn(br.s, br.e) ? `, ${namesIn(br.s, br.e)}` : ', 주말에 연차를 붙인 휴가'}</p>
+     ${strip(br.s, br.e, new Set(br.lv))}${br.lv.length ? `<p class="lv">연차 <mark>${br.lv.map(fmtS).join(', ')}</mark></p>` : ''}</div>`).join('');
+  h += `<div class="actions"><button class="btn" id="ics">캘린더 파일(.ics) 받기</button><button class="btn ghost" id="copy">연차 날짜 복사</button><span class="status" id="status" role="status"></span></div>`;
+  h += `<h3 class="calh">${y}년 연차 표시 달력</h3>` + cal12(y, res.leave);
+  document.getElementById('planOut').innerHTML = h;
+}
+function planText() {
+  const { y, brs } = PLAN; const lines = [`${y}년 연차 계획 (황금연휴 달력)`];
+  for (const br of brs) lines.push(`- ${range(br.s, br.e)} ${br.len}일 쉬기` + (br.lv.length ? ` / 연차 ${br.lv.length}일: ${br.lv.map(fmtS).join(', ')}` : ' (연차 없이)'));
+  return lines.join('\n');
+}
+function downloadICS() {
+  const { y, brs } = PLAN; const p = n => String(n).padStart(2, '0');
+  const dt = i => `${Y[i]}${p(M[i])}${p(D[i])}`;
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//golden-holidays//KO', 'CALSCALE:GREGORIAN', `X-WR-CALNAME:${y}년 연차 계획`];
+  brs.forEach((br, n) => {
+    L.push('BEGIN:VEVENT', `UID:brk-${y}-${n}-${dt(br.s)}@golden-holidays`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${dt(br.s)}`, `DTEND;VALUE=DATE:${dt(br.e + 1)}`,
+      `SUMMARY:연휴 ${br.len}일` + (br.lv.length ? ` (연차 ${br.lv.length}일)` : ''), ...(br.lv.length ? [`DESCRIPTION:연차: ${br.lv.map(fmtS).join('\\, ')}`] : []), 'TRANSP:TRANSPARENT', 'END:VEVENT');
+    br.lv.forEach(i => L.push('BEGIN:VEVENT', `UID:leave-${dt(i)}@golden-holidays`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${dt(i)}`, `DTEND;VALUE=DATE:${dt(i + 1)}`, 'SUMMARY:연차', 'END:VEVENT'));
+  });
+  L.push('END:VCALENDAR');
+  const blob = new Blob([L.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `연차계획_${y}.ics`;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  setStatus('캘린더 파일을 저장했습니다');
+}
+function setStatus(t) { const s = document.getElementById('status'); if (s) { s.textContent = t; setTimeout(() => { if (s.textContent === t) s.textContent = ''; }, 2500); } }
+async function copyPlan() {
+  const t = planText();
+  try { await navigator.clipboard.writeText(t); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {} ta.remove(); }
+  setStatus('연차 날짜를 복사했습니다');
+}
+
+/* ---------- 상태·이벤트 ---------- */
+function save() {
+  try { localStorage.setItem('gh-settings', JSON.stringify({ L: S.L, ML: S.ML, C: S.C, elec: S.elec })); } catch (e) {}
+  const q = `tab=${S.tab}&y=${S.year}&k=${S.k}&L=${S.L}&ML=${S.ML}&C=${S.C}&e=${S.elec ? 1 : 0}`;
+  try { history.replaceState(null, '', '#' + q); } catch (e) {}
+}
+function load() {
+  try { const o = JSON.parse(localStorage.getItem('gh-settings') || '{}'); Object.assign(S, pick(o)); } catch (e) {}
+  const h = new URLSearchParams(location.hash.slice(1));
+  const num = (k, lo, hi) => { const v = +h.get(k); return h.has(k) && v >= lo && v <= hi ? v : null; };
+  if (['map', 'year', 'plan'].includes(h.get('tab'))) S.tab = h.get('tab');
+  const yy = num('y', 2027, 2036); if (yy) S.year = yy;
+  const kk = num('k', 0, 2); if (kk != null) S.k = kk;
+  const L = num('L', 1, 25); if (L) S.L = L;
+  const ML = num('ML', 3, 9); if (ML) S.ML = ML;
+  const C = num('C', 1, 10); if (C) S.C = C;
+  if (h.has('e')) S.elec = h.get('e') !== '0';
+}
+function pick(o) { const r = {}; if (o.L >= 1 && o.L <= 25) r.L = o.L; if ([3, 4, 5, 7, 9].includes(o.ML)) r.ML = o.ML; if ([1, 2, 3, 5, 10].includes(o.C)) r.C = o.C; if (typeof o.elec === 'boolean') r.elec = o.elec; return r; }
+
+function showTab(t) {
+  S.tab = t;
+  for (const b of document.querySelectorAll('.tabs button')) b.setAttribute('aria-selected', b.dataset.tab === t);
+  for (const id of ['map', 'year', 'plan']) document.getElementById('p-' + id).hidden = id !== t;
+  ({ map: renderMap, year: renderYear, plan: renderPlan })[t]();
+  save();
+}
+function renderAll() { renderHero(); showTab(S.tab); }
+
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (b) showTab(b.dataset.tab); });
+document.getElementById('elec').addEventListener('change', e => { S.elec = e.target.checked; rebuild(); renderAll(); });
+document.addEventListener('click', e => {
+  const t = e.target;
+  const kb = t.closest('.seg button[data-k]'); if (kb) { S.k = +kb.dataset.k; for (const k in cardSel) delete cardSel[k]; renderMap(); save(); return; }
+  const cell = t.closest('.cell[data-y], .rank button[data-y]');
+  if (cell) { S.sel = { y: +cell.dataset.y, m: +cell.dataset.m }; delete cardSel[S.sel.y * 100 + S.sel.m]; renderMap(); const d = document.getElementById('mapDetail'); if (d && cell.closest('.rank')) d.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); return; }
+  const row = t.closest('.mcard .row');
+  if (row) { const card = row.closest('.mcard'); const key = +card.dataset.key; cardSel[key] = +row.dataset.i; card.outerHTML = monthCard(Math.floor(key / 100), key % 100, !!card.closest('#mapDetail')); return; }
+  const yc = t.closest('.chip[data-year]'); if (yc) { S.year = +yc.dataset.year; (S.tab === 'plan' ? renderPlan : renderYear)(); save(); return; }
+  const ml = t.closest('.chip[data-ml]'); if (ml) { S.ML = +ml.dataset.ml; renderPlan(); save(); return; }
+  const cc = t.closest('.chip[data-c]'); if (cc) { S.C = +cc.dataset.c; renderPlan(); save(); return; }
+  if (t.closest('#ics')) { downloadICS(); return; }
+  if (t.closest('#copy')) { copyPlan(); return; }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'L') { S.L = +e.target.value; document.getElementById('Lout').textContent = S.L + '일'; renderPlanOut(); save(); }
+});
+
+load();
+document.getElementById('elec').checked = S.elec;
+rebuild();
+renderAll();
+</script>
+</body>
+</html>
