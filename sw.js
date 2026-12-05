@@ -1,5 +1,5 @@
 // 황금연휴 달력 서비스 워커: 앱 파일은 캐시에 두고, 페이지는 네트워크 우선(새 버전 즉시 반영)
-const VERSION = 'gh-app-v1';
+const VERSION = 'gh-app-v2';
 const FONTS = 'gh-fonts-v1';
 const CORE = [
   './',
