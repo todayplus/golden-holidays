@@ -8,7 +8,7 @@
 import json, re, shutil, zipfile
 from pathlib import Path
 
-VERSION = '1.0.0'
+VERSION = '1.0.1'
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT.parent / 'index.html'
 SHARED = ROOT / 'shared'
@@ -61,23 +61,28 @@ def manifest(target):
         'version': VERSION,
         'description': DESC,
         'icons': {str(k): v for k, v in ICONS.items()},
-        'action': {
-            'default_popup': 'popup.html',
-            'default_title': '황금연휴 달력',
-            'default_icon': {'16': ICONS[16], '32': ICONS[32], '48': ICONS[48]},
-        },
         'background': {'service_worker': 'background.js'},
         'permissions': ['alarms'],
     }
+    action = {
+        'default_popup': 'popup.html',
+        'default_title': '황금연휴 달력',
+        'default_icon': {'16': ICONS[16], '32': ICONS[32], '48': ICONS[48]},
+    }
     if target == 'chrome':
+        # 크롬: 주소창 옆 아이콘(팝업) + 옆 패널
+        m['action'] = action
         m['permissions'].append('sidePanel')
         m['side_panel'] = {'default_path': 'panel.html'}
         m['minimum_chrome_version'] = '116'
-    else:
-        # 웨일 사이드바(웨일은 default_page, 다른 브라우저 규격은 default_panel)
+    elif target == 'whale':
+        # 웨일: 주소창 옆 아이콘(팝업). 웨일은 action과 sidebar_action을 함께 쓸 수 없다.
+        m['action'] = action
+    elif target == 'whale-sidebar':
+        # 웨일 사이드바 전용(주소창 옆 아이콘 없음). 웨일 규격은 default_page.
+        m['name'] = NAME + ' (사이드바)'
         m['sidebar_action'] = {
             'default_page': 'panel.html',
-            'default_panel': 'panel.html',
             'default_title': '황금연휴 달력',
             'default_icon': {'16': ICONS[16], '32': ICONS[32]},
             'use_navigation_bar': False,
@@ -89,8 +94,10 @@ def build():
     html = SRC.read_text(encoding='utf-8')
     page, data_js, app_js = split_app(html)
     dist = ROOT / 'dist'
-    dist.mkdir(exist_ok=True)
-    for target in ('chrome', 'whale'):
+    if dist.exists():
+        shutil.rmtree(dist)
+    dist.mkdir()
+    for target in ('chrome', 'whale', 'whale-sidebar'):
         out = ROOT / target
         if out.exists():
             shutil.rmtree(out)

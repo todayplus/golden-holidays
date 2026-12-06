@@ -18,18 +18,32 @@ function nextHoliday() {
   return best;
 }
 
+// 주소창 옆 아이콘(chrome.action)과 웨일 사이드바(whale.sidebarAction) 중 있는 쪽에 표시
+function call(obj, fn, arg) { // 없거나 실패하는 기능은 조용히 건너뜀
+  try { const r = typeof obj[fn] === 'function' ? obj[fn](arg) : null; if (r && typeof r.catch === 'function') r.catch(() => {}); } catch (e) {}
+}
+function badge(text, title) {
+  const targets = [];
+  if (typeof chrome !== 'undefined' && chrome.action) targets.push(chrome.action);
+  if (typeof whale !== 'undefined' && whale.sidebarAction) targets.push(whale.sidebarAction);
+  for (const t of targets) {
+    call(t, 'setBadgeText', { text });
+    call(t, 'setBadgeBackgroundColor', { color: '#E03A2F' });
+    call(t, 'setBadgeTextColor', { color: '#FFFFFF' });
+    if (title) call(t, 'setTitle', { title });
+  }
+}
+
 function update() {
   const n = nextHoliday();
-  if (!n) { chrome.action.setBadgeText({ text: '' }); return; }
+  if (!n) { badge('', ''); return; }
   const name = n.name.replace(/\(.*\)$/, '');
-  chrome.action.setBadgeText({ text: n.days === 0 ? '휴' : n.days < 100 ? `D-${n.days}` : `${n.days}` });
-  chrome.action.setBadgeBackgroundColor({ color: '#E03A2F' });
-  if (chrome.action.setBadgeTextColor) chrome.action.setBadgeTextColor({ color: '#FFFFFF' });
-  chrome.action.setTitle({
-    title: n.days === 0
+  badge(
+    n.days === 0 ? '휴' : n.days < 100 ? `D-${n.days}` : `${n.days}`,
+    n.days === 0
       ? `황금연휴 달력: 오늘은 ${name}`
       : `황금연휴 달력: 다음 빨간날 ${n.m}월 ${n.d}일(${WK[n.wd]}) ${name}, ${n.days}일 남음`
-  });
+  );
 }
 
 chrome.runtime.onInstalled.addListener(() => { chrome.alarms.create('tick', { periodInMinutes: 60 }); update(); });
