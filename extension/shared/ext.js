@@ -23,6 +23,22 @@
         api.sidePanel.open({ windowId: wid }).then(() => window.close()).catch(() => {});
       });
     }
+    // 팝업 폭: 좁게 480 / 보통 640 / 넓게 800(브라우저 팝업 최대 폭)
+    if (mode === 'popup') {
+      const W_KEY = 'gh-ext-popw', SIZES = [[480, '좁게'], [640, '보통'], [800, '넓게']];
+      let w = 640; try { const v = +localStorage.getItem(W_KEY); if (SIZES.some(([x]) => x === v)) w = v; } catch (e) {}
+      const apply = v => { document.documentElement.style.setProperty('--popw', v + 'px'); };
+      apply(w);
+      const box = document.createElement('div'); box.className = 'popw';
+      box.innerHTML = '<span>팝업 폭</span><div class="seg" role="group" aria-label="팝업 폭">' +
+        SIZES.map(([x, l]) => `<button type="button" data-popw="${x}" class="${x === w ? 'on' : ''}" aria-pressed="${x === w}">${l}</button>`).join('') + '</div>';
+      box.addEventListener('click', e => {
+        const b = e.target.closest('button[data-popw]'); if (!b) return;
+        const v = +b.dataset.popw; apply(v); try { localStorage.setItem(W_KEY, String(v)); } catch (err) {}
+        for (const x of box.querySelectorAll('button')) { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }
+      });
+      row.appendChild(box);
+    }
     document.querySelector('.top').appendChild(row);
   }
 
