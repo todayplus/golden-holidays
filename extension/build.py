@@ -3,6 +3,8 @@
     python3 extension/build.py
 
 결과: extension/chrome/, extension/whale/ (압축해제 로드용), extension/dist/*.zip (스토어 업로드용)
+      zip은 버전 이름(golden-holidays-chrome-1.0.2.zip)과 고정 이름(golden-holidays-chrome.zip) 두 가지 —
+      홈페이지(https://todayplus.github.io/extensions.html)는 고정 이름으로 연결되어 버전을 올려도 링크가 끊기지 않음(둘 다 커밋)
 웹앱을 고친 뒤 이 스크립트를 다시 돌리면 확장앱도 같은 내용으로 바뀐다.
 """
 import json, re, shutil, zipfile
@@ -121,6 +123,8 @@ def build():
             for f in sorted(out.rglob('*')):
                 if f.is_file():
                     z.write(f, f.relative_to(out).as_posix())
+        # 홈페이지(todayplus.github.io)는 버전 번호가 없는 고정 이름 zip을 내려받게 한다 — 버전을 올려도 링크가 끊기지 않음
+        shutil.copyfile(zpath, dist / f'golden-holidays-{target}.zip')
         print(f'{target}: {out}  ->  {zpath.name} ({zpath.stat().st_size // 1024} KB)')
 
 
